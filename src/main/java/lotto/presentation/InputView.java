@@ -1,6 +1,9 @@
 package lotto.presentation;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.Arrays;
+import java.util.List;
+import lotto.domain.NumberValidator;
 
 public class InputView {
     public static int inputCash() {
@@ -9,7 +12,7 @@ public class InputView {
             String input = Console.readLine();
             try{
                 int cash = Integer.parseInt(input);
-                if(cash < 0){
+                if(cash <= 0){
                     throw new IllegalArgumentException("[ERROR] 최소 금액은 1,000원 입니다");
                 }
                 if(cash % 1000 != 0){
@@ -18,6 +21,45 @@ public class InputView {
                 return cash / 1000;
             }catch (NumberFormatException e){
                 System.out.println("[ERROR] 숫자만 입력이 가능합니다");
+            }catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static List<Integer> inputWinningNumbers(){
+        System.out.println("\n당첨 번호를 입력해 주세요.");
+        while(true){
+            String input = Console.readLine();
+            try{
+                String[] arr = input.split(",");
+
+                List<Integer> numbers = Arrays.stream(arr)
+                        .map(String::trim)
+                        .map(Integer::parseInt)
+                        .toList();
+
+                NumberValidator.validate(numbers);
+
+                return numbers;
+            }catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static int inputBounsNumber(List<Integer> numbers){
+        System.out.println("\n보너스 번호를 입력해 주세요.");
+        while(true){
+            String input = Console.readLine();
+            try{
+                int bonusNumber = Integer.parseInt(input);
+
+                NumberValidator.validateBouns(numbers, bonusNumber);
+
+                return bonusNumber;
+            }catch (NumberFormatException e){
+                System.out.println("[ERROR] 숫자만 입력이 가능합니다.");
             }catch (IllegalArgumentException e){
                 System.out.println(e.getMessage());
             }
