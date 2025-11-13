@@ -4,13 +4,19 @@ import java.util.List;
 
 public class WinningNumber {
     private final List<Integer> numbers;
-    private final int bounsNumber;
+    private final int bonusNumber;
 
-    public WinningNumber(List<Integer> numbers, int bounsNumber) {
+    public WinningNumber(List<Integer> numbers, int bonusNumber) {
         NumberValidator.validate(numbers);
-        NumberValidator.validateBouns(numbers, bounsNumber);
+        NumberValidator.validateBouns(numbers, bonusNumber);
         this.numbers = numbers;
-        this.bounsNumber = bounsNumber;
+        this.bonusNumber = bonusNumber;
+    }
+
+    public Rank calcRank(Lotto lotto){
+        int matchCount = lotto.countMatch(numbers);
+        boolean matchBonus = lotto.isBonus(bonusNumber);
+        return Rank.whatRank(matchCount, matchBonus);
     }
 
 }

@@ -14,5 +14,17 @@ public class Lotto {
         NumberValidator.validate(numbers);
     }
 
-    // TODO: 추가 기능 구현
+    public int countMatch(List<Integer> winningNumbers) {
+        int count = 0;
+        for(int number : numbers) {
+            if(winningNumbers.contains(number)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public boolean isBonus(int bonusNumber){
+        return numbers.contains(bonusNumber);
+    }
 }
