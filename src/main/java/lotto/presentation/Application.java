@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.Lotto;
+import lotto.domain.WinningNumber;
 
 public class Application {
     public static void main(String[] args) {
@@ -14,8 +15,16 @@ public class Application {
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < buyNum; i++) {
             Lotto lotto = new Lotto(Randoms.pickUniqueNumbersInRange(1,45,6));
+            lottos.add(lotto);
         }
 
+        // 당첨 번호 입력
+        List<Integer> winningNumbers = InputView.inputWinningNumbers();
 
+        // 보너스 번호 입력
+        int bonusNumber = InputView.inputBounsNumber(winningNumbers);
+
+        // WinningNumber 객체 생성
+        WinningNumber winningNumber = new WinningNumber(winningNumbers, bonusNumber);
     }
 }
