@@ -1,5 +1,7 @@
 package lotto.application;
 
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -8,6 +10,17 @@ import lotto.domain.Rank;
 import lotto.domain.WinningNumber;
 
 public class LottoService {
+
+    // 로또 생성
+    public List<Lotto> createLottos(int buyNum) {
+        List<Lotto> lottos = new ArrayList<Lotto>();
+        for (int i = 0; i < buyNum; i++) {
+            Lotto lotto = new Lotto(Randoms.pickUniqueNumbersInRange(1,45,6));
+            lottos.add(lotto);
+        }
+        return lottos;
+    }
+
     // 몇등이 몇개 당첨되었는지?
     public Map<Rank, Integer> NumberOfRanks(List<Lotto> lottos, WinningNumber winningNumber) {
         Map<Rank, Integer> ranks = init();
@@ -39,9 +52,9 @@ public class LottoService {
         total += Rank.SECOND.getMoney() * ranks.get(Rank.SECOND);
         total += Rank.THIRD.getMoney() * ranks.get(Rank.THIRD);
         total += Rank.FOURTH.getMoney() * ranks.get(Rank.FOURTH);
-        total += Rank.FIFTH.getMoney();
+        total += Rank.FIFTH.getMoney() * ranks.get(Rank.FIFTH);
         
-        return (double) (total / buyNum) * 100;
+        return (double) total / (buyNum*1000) * 100;
     }
 
 }

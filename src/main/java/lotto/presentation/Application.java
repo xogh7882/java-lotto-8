@@ -11,15 +11,14 @@ import lotto.domain.WinningNumber;
 
 public class Application {
     public static void main(String[] args) {
+        LottoService lottoService = new LottoService();
+
         // 가격 입력
         int buyNum = InputView.inputCash();
 
         // 로또 생성
-        List<Lotto> lottos = new ArrayList<>();
-        for (int i = 0; i < buyNum; i++) {
-            Lotto lotto = new Lotto(Randoms.pickUniqueNumbersInRange(1,45,6));
-            lottos.add(lotto);
-        }
+        List<Lotto> lottos = lottoService.createLottos(buyNum);
+        OutputView.printLottos(lottos);
 
         // 당첨 번호 입력
         List<Integer> winningNumbers = InputView.inputWinningNumbers();
@@ -31,7 +30,6 @@ public class Application {
         WinningNumber winningNumber = new WinningNumber(winningNumbers, bonusNumber);
 
         // 당첨 개수 계산
-        LottoService lottoService = new LottoService();
         Map<Rank, Integer> ranks = lottoService.NumberOfRanks(lottos, winningNumber);
 
         // 당첨 개수 출력
@@ -42,7 +40,5 @@ public class Application {
 
         // 수익률 출력
         OutputView.printRate(rate);
-
-
     }
 }
