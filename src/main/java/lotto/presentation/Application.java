@@ -3,7 +3,10 @@ package lotto.presentation;
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import lotto.application.LottoService;
 import lotto.domain.Lotto;
+import lotto.domain.Rank;
 import lotto.domain.WinningNumber;
 
 public class Application {
@@ -26,5 +29,20 @@ public class Application {
 
         // WinningNumber 객체 생성
         WinningNumber winningNumber = new WinningNumber(winningNumbers, bonusNumber);
+
+        // 당첨 개수 계산
+        LottoService lottoService = new LottoService();
+        Map<Rank, Integer> ranks = lottoService.NumberOfRanks(lottos, winningNumber);
+
+        // 당첨 개수 출력
+        OutputView.printTotalRank(ranks);
+
+        // 수익률 계산
+        double rate = lottoService.calcMoney(buyNum, ranks);
+
+        // 수익률 출력
+        OutputView.printRate(rate);
+
+
     }
 }
