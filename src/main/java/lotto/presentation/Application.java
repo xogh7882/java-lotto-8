@@ -1,7 +1,5 @@
 package lotto.presentation;
 
-import camp.nextstep.edu.missionutils.Randoms;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import lotto.application.LottoService;
@@ -24,9 +22,9 @@ public class Application {
         List<Integer> winningNumbers = InputView.inputWinningNumbers();
 
         // 보너스 번호 입력
-        int bonusNumber = InputView.inputBounsNumber(winningNumbers);
+        int bonusNumber = InputView.inputBonusNumber(winningNumbers);
 
-        // WinningNumber 객체 생성
+        // 당첨번호 객체 생성
         WinningNumber winningNumber = new WinningNumber(winningNumbers, bonusNumber);
 
         // 당첨 개수 계산

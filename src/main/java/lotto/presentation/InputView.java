@@ -6,6 +6,7 @@ import java.util.List;
 import lotto.domain.NumberValidator;
 
 public class InputView {
+    // 구입 금액 입력
     public static int inputCash() {
         System.out.println("구입금액을 입력해 주세요.");
         while(true){
@@ -27,6 +28,7 @@ public class InputView {
         }
     }
 
+    // 당첨 번호 입력
     public static List<Integer> inputWinningNumbers(){
         System.out.println("\n당첨 번호를 입력해 주세요.");
         while(true){
@@ -39,7 +41,7 @@ public class InputView {
                         .map(Integer::parseInt)
                         .toList();
 
-                NumberValidator.validate(numbers);
+                NumberValidator.validate(numbers);  // 당첨 번호 검증
 
                 return numbers;
             }catch (IllegalArgumentException e){
@@ -48,14 +50,15 @@ public class InputView {
         }
     }
 
-    public static int inputBounsNumber(List<Integer> numbers){
+    // 보너스 번호 입력
+    public static int inputBonusNumber(List<Integer> numbers){
         System.out.println("\n보너스 번호를 입력해 주세요.");
         while(true){
             String input = Console.readLine();
             try{
                 int bonusNumber = Integer.parseInt(input);
 
-                NumberValidator.validateBouns(numbers, bonusNumber);
+                NumberValidator.validateBonus(numbers, bonusNumber);  // 보너스 번호 검증
 
                 return bonusNumber;
             }catch (NumberFormatException e){
