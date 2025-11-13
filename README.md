@@ -1,6 +1,38 @@
 ## 로또
 
 ---
+### 폴더 구조
+
+```
+└─lotto
+    ├─application
+    │      LottoService.java        -> 비즈니스 로직
+    │
+    ├─domain
+    │      Lotto.java               -> 로또 도메인
+    │      NumberValidator.java     -> 숫자 검증 도메인
+    │      Rank.java                -> 등수 도메인
+    │      WinningNumber.java       -> 당첨 번호 도메인
+    │
+    └─presentation
+            Application.java        -> 실행
+            InputView.java          -> 입력
+            OutputView.java         -> 출력
+```
+
+1. application
+   - 비즈니스 로직을 정의
+   - **많은 정보를 가지고 있지 않게 유지하는 것이 중요**
+   
+2. domain
+   - 비즈니스 규칙, 정보에 대한 실질적인 도메인에 대한 정보를 가지고 있으며 이 모든 것을 책임지는 계층
+   - 상태를 제어하는 역할에 집중하는 계층
+
+3. presentation
+   - 요청 및 응답 ( Input & Output )
+   
+
+---
 
 ### 과제 진행 요구 사항
 
